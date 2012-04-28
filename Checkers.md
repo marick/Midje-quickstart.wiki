@@ -128,3 +128,61 @@ Importantly, the left-hand side of an arrow can be compared to a function. That 
 ```
 
 Read this as "one plus one is even". Mechanically, what happens is that the left-hand side is evaluated and passed to the function on the right-hand side. If that function returns a "truthy" value (anything but `false` or `nil`) the fact checks out.
+
+Midje comes with a collection of (checkers)[https://github.com/marick/Midje/wiki/Checkers] that are often useful for testing. For example, suppose that you want to claim that the result of a function is a collection that contains the number 5. You could write that like this:
+
+```clojure
+(defn function-that-returns-a-collection []
+  [4])
+
+(fact
+  (some #{5} (function-that-returns-a-collection)) => truthy)
+```
+
+`truthy` is a checker that succeeds if the left-hand side is anything other than `false` or `nil`. In this particular case, the left-hand side will be `nil`, so `lein midje` will print this:
+
+```bash
+FAIL at (core.clj:10)
+Actual result did not agree with the checking function.
+        Actual result: nil
+    Checking function: truthy
+FAILURE: 1 fact was not confirmed. 
+```
+
+That's fine, but in the grand universe of programs that need testing, there are many many facts of the form "this result contains an *x*". Therefore, there are a number of checkers that (deal with collections)[https://github.com/marick/Midje/wiki/Checkers-for-collections-and-strings]. The previous fact would be better written like this:
+
+```clojure
+
+(fact
+  (function-that-returns-a-collection) => (contains 5))
+```
+
+The result is a little more "chatty":
+
+```bash
+
+FAIL at (core.clj:10)
+Actual result did not agree with the checking function.
+        Actual result: [4]
+    Checking function: (contains 5)
+    The checker said this about the reason:
+        Best match found: []
+```
+
+In this particular case, the "best match found" is not so helpful. It might be in something like this:
+
+```clojure
+
+(fact
+  [1 2 4 5] => (just [1 2 3 4])) ; `just` requires an exact match
+```
+
+```bash
+FAIL at (core.clj:10)
+Actual result did not agree with the checking function.
+        Actual result: [1 2 4 5]
+    Checking function: (just [1 2 3 4])
+    The checker said this about the reason:
+        Best match found: [1 2]
+FAILURE: 1 fact was not confirmed. 
+```
