@@ -1,4 +1,4 @@
-The tutorials:
+Tutorials to help you learn [[Midje|https://github.com/marick/Midje]].
 
 1.  [[Installing Leiningen and its Midje plugin|Getting Started]].
 
