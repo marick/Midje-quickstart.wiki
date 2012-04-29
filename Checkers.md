@@ -1,5 +1,7 @@
 This tutorial shows Midje's most basic use. It introduces the ideas of "facts" and "checkers".
 
+Before running the tutorial, perform the three [[Getting Started]] steps.
+
 ## Getting started
 
 Begin by creating a new project:
