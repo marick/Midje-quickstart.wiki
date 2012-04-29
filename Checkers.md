@@ -11,7 +11,7 @@ Look over project.clj and start coding in checkers/core.clj
 $ cd checkers
 ```
 
-Despite Leiningen's suggestion, we won't start coding just yet. Instead, we'll `lein midje` to run any tests that might be predefined for us:
+Despite Leiningen's suggestion, we won't start coding just yet. Instead, we'll use `lein midje` to run any tests that might be predefined for us:
 
 ```bash
 2487 $ lein midje
