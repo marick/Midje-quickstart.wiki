@@ -1,6 +1,3 @@
-Getting Started
-------------
-
 1.  Download
     [[Leiningen|https://github.com/technomancy/leiningen]]. For
     the moment, these tutorials assume Leiningen 1, not the
@@ -18,3 +15,6 @@ Getting Started
      tests:
 
      `lein plugin install lein-midje 1.0.9`
+
+
+Next: [[Checkers]]
