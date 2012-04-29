@@ -1,3 +1,5 @@
+This tutorial shows Midje's most basic use. It introduces the ideas of "facts" and "checkers".
+
 ## Getting started
 
 Begin by creating a new project:
@@ -9,8 +11,7 @@ Look over project.clj and start coding in checkers/core.clj
 $ cd checkers
 ```
 
-Despite Leiningen's suggestion, we won't start coding just yet. Instead, we'll start using Midje. 
-Let's see what `lein midje` does:
+Despite Leiningen's suggestion, we won't start coding just yet. Instead, we'll `lein midje` to run any tests that might be predefined for us:
 
 ```bash
 2487 $ lein midje
@@ -28,7 +29,7 @@ Ran 1 tests containing 1 assertions.
 All claimed facts (0) have been confirmed. 
 ```
 
-`lein midje` runs both Midje and `clojure.test` facts. New leiningen projects come with a test file containing a single `clojure.test` (Boo!) test that fails. Let's turn that into a Midje test that fails.
+`lein midje` runs tests written both in Midje and the legacy (</snark>) `clojure.test` format. What the above tells us is that new Leiningen projects come with a single `clojure.test` test that fails. Let's turn that into a Midje test that fails.
 
 The first step is to add Midje to the `project.clj` file in the project root directory:
 
@@ -48,7 +49,7 @@ $ ls lib/dev/midje*
 lib/dev/midje-1.4.0.jar
 ```
 
-Edit the test file in `test/checkers/test/core_test.clj`. First, change the namespace declaration to `use` Midje:
+Edit the test file in `test/checkers/test/core_test.clj` and change the namespace declaration to `use` Midje:
 
 ```clojure
 (ns checkers.test.core
@@ -56,16 +57,18 @@ Edit the test file in `test/checkers/test/core_test.clj`. First, change the name
   (:use [midje.sweet]))  ; Used to be (:use [clojure.test])
 ```
 
+That's all the setup that's required.
+
 ## Facts
 
-Next, convert this unaesthetic test:
+Next, replace this test:
 
 ```clojure
 (deftest replace-me ;; FIXME: write
   (is false "No tests have been written."))
 ```
 
-... to an attractive claim about arithmetic:
+... with a claim about arithmetic that's illustrated by an example:
 
 ```clojure
 (fact "addition has a unit element"
@@ -79,7 +82,9 @@ $ lein midje
 All claimed facts (1) have been confirmed. 
 ```
 
-Knowing that what you claim is a fact really is true --- well, that's not so exciting. It's better to discover that what you *thought* was true isn't. Let's simulate that by misunderstanding arithmetic:
+(Strictly, the fact about arithmetic hasn't been confirmed, just the example. The terminology has shifted over time, and the messages haven't kept pace.)
+
+Knowing that something you've claimed true actually is true – well, that's not so exciting. It's more of an intellectual rush to discover that what you think is true isn't. Let's simulate that by misunderstanding arithmetic:
 
 ```clojure
 (fact "addition is the same as multiplication"
@@ -90,7 +95,7 @@ Knowing that what you claim is a fact really is true --- well, that's not so exc
 
 You should see this error message:
 
-```clojure
+```bash
 2504 $ lein midje
 
 FAIL "addition is the same as multiplication" at (core.clj:9)
@@ -98,6 +103,8 @@ FAIL "addition is the same as multiplication" at (core.clj:9)
       Actual: 2
 FAILURE: 1 fact was not confirmed. (But 2 were.)
 ```
+
+Time to rethink your worldview!
 
 ## Checkers
 
@@ -108,9 +115,9 @@ In something like this:
   (+ 12345 0) => 12345)
 ```
 
-You can read the `=>` token as "is", so the fact says "12345 plus zero is 12345". 
+You can read the `=>` token as "is", so the example says "12345 plus zero is 12345". 
 
-In general, Midje evaluates the left-hand side of the arrow to get a value, which it then compares to the right-hand side. It doesn't use ordinary equality (`=`), though, but a kind of extended equality that's more useful for testing. For example, you can compare a string to a regular expression:
+In general, Midje evaluates the left-hand side of the example to get a value, which it then compares to the right-hand side. It doesn't use ordinary equality (`=`), though, but a kind of extended equality that's more useful for testing. For example, you can compare a string to a regular expression:
 
 ```clojure
 (fact
@@ -120,16 +127,16 @@ In general, Midje evaluates the left-hand side of the arrow to get a value, whic
 
 The string isn't *equal to* the regular expression, but it *matches* it, or "checks out" when compared to it.
 
-Importantly, the left-hand side of an arrow can be compared to a function. That looks like this:
+Importantly, the left-hand side of an example can be compared to a function. That looks like this:
 
 ```clojure
 (fact
   (+ 1 1) => even?)
 ```
 
-Read this as "one plus one is even". Mechanically, what happens is that the left-hand side is evaluated and passed to the function on the right-hand side. If that function returns a "truthy" value (anything but `false` or `nil`) the fact checks out.
+Read this as "one plus one is even". Mechanically, what happens is that the left-hand side is evaluated and passed to the function on the right-hand side. If that function returns a "truthy" value (anything but `false` or `nil`) the example checks out.
 
-Midje comes with a collection of (checkers)[https://github.com/marick/Midje/wiki/Checkers] that are often useful for testing. For example, suppose that you want to claim that the result of a function is a collection that contains the number 5. You could write that like this:
+Midje comes with a collection of [[checkers|https://github.com/marick/Midje/wiki/Checkers]] that are often useful for testing. For example, suppose that you want to claim that the result of a function is a collection that contains the number 5. You could write that like this:
 
 ```clojure
 (defn function-that-returns-a-collection []
@@ -141,7 +148,7 @@ Midje comes with a collection of (checkers)[https://github.com/marick/Midje/wiki
 
 `truthy` is a checker that succeeds if the left-hand side is anything other than `false` or `nil`. In this particular case, the left-hand side will be `nil`, so `lein midje` will print this:
 
-```bash
+```
 FAIL at (core.clj:10)
 Actual result did not agree with the checking function.
         Actual result: nil
@@ -149,35 +156,32 @@ Actual result did not agree with the checking function.
 FAILURE: 1 fact was not confirmed. 
 ```
 
-That's fine, but in the grand universe of programs that need testing, there are many many facts of the form "this result contains an *x*". Therefore, there are a number of checkers that (deal with collections)[https://github.com/marick/Midje/wiki/Checkers-for-collections-and-strings]. The previous fact would be better written like this:
+That's fine, but it reads poorly. So there's a checker that's more clear:
 
 ```clojure
-
 (fact
   (function-that-returns-a-collection) => (contains 5))
 ```
 
 The result is a little more "chatty":
 
-```bash
-
+```
 FAIL at (core.clj:10)
 Actual result did not agree with the checking function.
         Actual result: [4]
     Checking function: (contains 5)
-    The checker said this about the reason:
+    The checker said this about the reason:     <=== Sometimes more detail is printed
         Best match found: []
 ```
 
 In this particular case, the "best match found" is not so helpful. It might be in something like this:
 
 ```clojure
-
 (fact
   [1 2 4 5] => (just [1 2 3 4])) ; `just` requires an exact match
 ```
 
-```bash
+```
 FAIL at (core.clj:10)
 Actual result did not agree with the checking function.
         Actual result: [1 2 4 5]
@@ -186,3 +190,7 @@ Actual result did not agree with the checking function.
         Best match found: [1 2]
 FAILURE: 1 fact was not confirmed. 
 ```
+
+## Summary
+
+The correctness of your program requires that certain facts you assume are true, truly are true. Midje lets you state those facts and illustrate them with examples. When you see those examples check out, you have greater confidence that your program is correct.
