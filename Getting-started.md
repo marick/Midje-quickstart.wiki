@@ -14,7 +14,7 @@
 2.  Add the `lein midje` command, which you will use to run
      tests:
 
-     `lein plugin install lein-midje 1.0.9`
+     `lein plugin install lein-midje 1.0.10`
 
 
 Next: [[Checkers]]
