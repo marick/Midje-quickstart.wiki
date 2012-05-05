@@ -1,11 +1,10 @@
 # Quick Start Guide for an Existing Clojure Project
 ## (especially for those who think they know what they are doing already)
 
-So, you have [Leiningen](https://github.com/technomancy/leiningen)
-installed and
-already have a project started, and now you want to start using
-[Midje](https://github.com/marick/Midje). At this point you may or may not have
-any tests.
+So, you have [Leiningen](https://github.com/technomancy/leiningen) installed
+and already have a project started, and now you want to start using
+[Midje](https://github.com/marick/Midje). At this point you may or may not
+have any tests.
 
 This tutorial will get you set up to run Midje with its `--lazytest` option
 which is analogous to tools like `autotest` or `guard`.
@@ -15,11 +14,12 @@ you already have.
 
 ### Adding Midje to your project
 
-Install the [Leiningen Midje plugin](https://github.com/marick/lein-midje). The
-[Readme](https://github.com/marick/lein-midje/blob/master/README.md) has simple
-instructions for this.
+Install the [Leiningen Midje plugin](https://github.com/marick/lein-midje).
+The [Readme](https://github.com/marick/lein-midje/blob/master/README.md) has
+simple instructions for this.
 
-Edit your `project.clj` file to include Midje as one of its `dev-dependencies`.
+Edit your `project.clj` file to include Midje as one of its
+`dev-dependencies`.
 
 ```clojure
 :dev-dependencies [[midje "1.4.0"]]
@@ -36,8 +36,8 @@ If you have existing tests then you can switch to the [Getting
 Started](https://github.com/marick/Midje-quickstart/wiki/Checkers) guide which
 will walk you through transforming `clojure.test` tests into Midje tests.
 
-If you don't have any tests at all the next step will be to get a first failing
-test to ensure everything is connected correctly.
+If you don't have any tests at all the next step will be to get a first
+failing test to ensure everything is connected correctly.
 
 `coolapp` has some code in the `src/coolapp/models/coolness.clj` file which
 seems like a good place to start testing. Specifically it has a function to
@@ -62,7 +62,9 @@ FAIL at (coolness.clj:4)
 FAILURE: 1 fact was not confirmed. 
 ```
 
-Congratulations! We have our first failing app. We now know that all the moving parts are in place.  Let's switch the test to test our `square` function.
+Congratulations! We have our first failing test. We now know that all the
+moving parts are in place.  Let's switch the test to test our `square`
+function.
 
 Change the contents of the file to be:
 
@@ -74,7 +76,7 @@ Change the contents of the file to be:
 (fact (skware 2) => 5)
 ```
 
-(`5` is definately the wrong answer - so why have it? To once again double
+(`5` is definitely the wrong answer - so why have it? To once again double
 check that the test is doing the right thing. If you have never seen a test
 fail - how do you know it will ever fail?)
 
@@ -94,7 +96,7 @@ Running the `lein midje` command over and over can be time consuming - one way
 to cut down the time to test feedback is to use the `--lazytest` feature. It
 takes only a small change to the `project.clj` file to set it up.
 
-You will need to add a dev dependancy on
+You will need to add a dev dependency on
 [lazytest](https://github.com/stuartsierra/lazytest) and add the maven
 repository where it can be found. Now your project.clj file will have the
 following:
@@ -105,5 +107,6 @@ following:
 :repositories {"stuart" "http://stuartsierra.com/maven2"}
 ```
 
-Now this lets you run `lein midje --lazytest` which will run the tests over and
-over as it sees changes to the source or test code.
+Now this lets you run `lein midje --lazytest` which will run the tests over
+and over as it sees changes to the source or test code.
+
