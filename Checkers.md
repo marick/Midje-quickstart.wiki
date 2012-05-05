@@ -31,7 +31,7 @@ Ran 1 tests containing 1 assertions.
 All claimed facts (0) have been confirmed. 
 ```
 
-`lein midje` runs tests written both in Midje and the legacy (</snark>) `clojure.test` format. What the above tells us is that new Leiningen projects come with a single `clojure.test` test that fails. Let's turn that into a Midje test that fails.
+`lein midje` runs tests written both in Midje and the **&lt;snark&gt;**legacy**&lt;/snark&gt;** `clojure.test` format. What the above tells us is that new Leiningen projects come with a single `clojure.test` test that fails. Let's turn that into a Midje test that fails.
 
 The first step is to add Midje to the `project.clj` file in the project root directory:
 
