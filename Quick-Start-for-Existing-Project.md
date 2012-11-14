@@ -73,7 +73,7 @@ Change the contents of the file to be:
   (:use coolapp.models.coolness)
   (:use midje.sweet))
 
-(fact (skware 2) => 5)
+(fact (square 2) => 5)
 ```
 
 (`5` is definitely the wrong answer - so why have it? To once again double
