@@ -19,11 +19,10 @@ The [Readme](https://github.com/marick/lein-midje/blob/master/README.md) has
 simple instructions for this.
 
 Edit your `project.clj` file to include Midje as one of its
-`dev-dependencies`. Also specify the path to the tests (for Leiningen 2).
+`dev-dependencies`.
 
 ```clojure
 :dev-dependencies [[midje "1.4.0"]]
-:test-paths ["/test/coolapp"]
 ```
 
 Run `lein midje` now and you should see it running your `clojure.test` tests.
