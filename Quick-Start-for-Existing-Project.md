@@ -18,11 +18,17 @@ Install the [Leiningen Midje plugin](https://github.com/marick/lein-midje).
 The [Readme](https://github.com/marick/lein-midje/blob/master/README.md) has
 simple instructions for this.
 
-Edit your `project.clj` file to include Midje as one of its
-`dev-dependencies`.
+Edit your `project.clj` file to include Midje.
 
+For Leiningen 1:
 ```clojure
 :dev-dependencies [[midje "1.4.0"]]
+```
+
+For Leiningen 2:
+```clojure
+:profiles {:dev {:dependencies [[midje "1.4.0"]]
+                 :plugins [[lein-midje "2.0.1"]]}}
 ```
 
 Run `lein midje` now and you should see it running your `clojure.test` tests.
