@@ -1,7 +1,7 @@
 1.  Download
     [[Leiningen|https://github.com/technomancy/leiningen]]. For
     the moment, these tutorials assume Leiningen 1, not the
-    forthcoming Leiningen 2.
+    forthcoming Leiningen 2. (For Leiningen 2, please see https://github.com/marick/lein-midje)
 
 2. To learn more about Leiningen, what it does, and how it
    structures projects, read (or skim) the tutorial:
