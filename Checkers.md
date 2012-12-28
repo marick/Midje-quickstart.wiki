@@ -122,7 +122,7 @@ You can read the `=>` token as "is", so the example says "12345 plus zero is 123
 In general, Midje evaluates the left-hand side of the example to get a value, which it then compares to the right-hand side. It doesn't use ordinary equality (`=`), though, but a kind of extended equality that's more useful for testing. For example, you can compare a string to a regular expression:
 
 ```clojure
-(fact
+(fact "matching"
   "O wad some Pow'r the giftie gie us. To see oursels as ithers see us!"
   => #"giftie")
 ```
