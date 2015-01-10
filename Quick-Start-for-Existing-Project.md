@@ -27,8 +27,8 @@ For Leiningen 1:
 
 For Leiningen 2:
 ```clojure
-:profiles {:dev {:dependencies [[midje "1.4.0"]]
-                 :plugins [[lein-midje "2.0.1"]]}}
+:profiles {:dev {:dependencies [[midje "1.6.3"]]
+                 :plugins [[lein-midje "3.1.3"]]}}
 ```
 
 Run `lein midje` now and you should see it running your `clojure.test` tests.
